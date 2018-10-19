@@ -1,0 +1,193 @@
+The following examples are taken from the `FormatTest` class:
+
+Format lines manually:
+```
+// Code                                    //  Result:
+List<String> lines = new ArrayList<>();    //  ┌─────────────┐
+lines.add("First line");                   //  │ First line  │
+lines.add("Second line");                  //  │ Second line │
+lines.add("");                             //  ├┄┄┄┄┄┄┄┄┄┄┄┄┄┤
+lines.add("Third line");                   //  │ Third line  │
+                                           //  └─────────────┘  
+String result = pbFormatter.format(lines);
+```
+
+Note: examples below print an object implementing the PrettyBoxable interface as follows:
+```
+public class SimpleBoxableObject implements PrettyBoxable {
+   ...
+   @Override
+   public List<String> toStringLines() {
+       List<String> lines = new ArrayList<>();
+       lines.add("Number of apples: " + numberOfApples);
+       lines.add("Apple seller name: " + appleSellerName);
+       lines.add("Has green apples: " + hasGreenApples);
+       return lines;
+   }
+   ...
+}
+```
+
+Printing a `PrettyBoxable` shown above with default settings:
+```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT);
+  
+// Result:
+// ┌─────────────────────────────────┐
+// │ Number of apples: 5             │
+// │ Apple seller name: John Johnson │
+// │ Has green apples: true          │
+// └─────────────────────────────────┘
+```
+
+With newline prefix:
+```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+    new PrettyBoxConfiguration.Builder()
+            .setPrefixEveryPrintWithNewline(true)
+            .build());
+  
+// Result:
+//
+// ┌─────────────────────────────────┐
+// │ Number of apples: 5             │
+// │ Apple seller name: John Johnson │
+// │ Has green apples: true          │
+// └─────────────────────────────────┘
+```
+
+Box of fixed width, less wide than content:
+```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+    new PrettyBoxConfiguration.Builder()
+            .setCharsPerLine(32)
+            .setWrapContent(false)
+            .build());
+  
+// Result:
+// ┌──────────────────────────────┐
+// │ Number of apples: 5          │
+// │ Apple seller name: John John │
+// │ son                          │
+// │ Has green apples: true       │
+// └──────────────────────────────┘
+```
+
+Box of fixed width, wider than content:
+```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+    new PrettyBoxConfiguration.Builder()
+            .setCharsPerLine(60)
+            .setWrapContent(false)
+            .build());
+  
+// Result:
+// ┌──────────────────────────────────────────────────────────┐
+// │ Number of apples: 5                                      │
+// │ Apple seller name: John Johnson                          │
+// │ Has green apples: true                                   │
+// └──────────────────────────────────────────────────────────┘
+```
+
+Wrap content:
+```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+    new PrettyBoxConfiguration.Builder()
+            .setCharsPerLine(60)
+            .setWrapContent(true)
+            .build());
+  
+// Result:
+// ┌─────────────────────────────────┐
+// │ Number of apples: 5             │
+// │ Apple seller name: John Johnson │
+// │ Has green apples: true          │
+// └─────────────────────────────────┘
+```
+
+With horizontal and vertical padding:
+```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+    new PrettyBoxConfiguration.Builder()
+            .setHorizontalPadding(10)
+            .setVerticalPadding(1)
+            .build());
+  
+// Result:
+// ┌───────────────────────────────────────────────────┐
+// │                                                   │
+// │          Number of apples: 5                      │
+// │          Apple seller name: John Johnson          │
+// │          Has green apples: true                   │
+// │                                                   │
+// └───────────────────────────────────────────────────┘
+```
+
+With horizontal and vertical margin:
+```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+    new PrettyBoxConfiguration.Builder()
+            .setHorizontalMargin(10)
+            .setVerticalMargin(1)
+            .build());
+  
+// Result:
+//
+//          ┌─────────────────────────────────┐
+//          │ Number of apples: 5             │
+//          │ Apple seller name: John Johnson │
+//          │ Has green apples: true          │
+//          └─────────────────────────────────┘
+//
+```
+
+Box not closed on right (with fixed box width - a reasonable config when using crappy "monospaced" fonts):
+```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+    new PrettyBoxConfiguration.Builder()
+            .setCharsPerLine(60)
+            .setWrapContent(false)
+            .setCloseOnTheRight(false)
+            .build());
+  
+// Result:
+// ┌───────────────────────────────────────────────────────────
+// │ Number of apples: 5
+// │ Apple seller name: John Johnson
+// │ Has green apples: true
+// └───────────────────────────────────────────────────────────
+```
+
+
+Box not closed on left:
+```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+    new PrettyBoxConfiguration.Builder()
+            .setWrapContent(true)
+            .setCloseOnTheLeft(false)
+            .build());
+  
+// Result:
+// ─────────────────────────────────┐
+//  Number of apples: 5             │
+//  Apple seller name: John Johnson │
+//  Has green apples: true          │
+// ─────────────────────────────────┘
+```
+
+Box not closed neither on left nor on the right:
+```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+    new PrettyBoxConfiguration.Builder()
+            .setWrapContent(true)
+            .setCloseOnTheLeft(false)
+            .setCloseOnTheRight(false)
+            .build());
+  
+// Result:
+// ─────────────────────────────────
+// Number of apples: 5
+// Apple seller name: John Johnson
+// Has green apples: true
+// ─────────────────────────────────
+```
