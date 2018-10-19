@@ -12,7 +12,7 @@ lines.add("Third line");                   //  │ Third line  │
 String result = pbFormatter.format(lines);
 ```
 
-Note: examples below print an object implementing the PrettyBoxable interface as follows:
+Note: examples below print an object implementing the `PrettyBoxable` interface as follows:
 ```
 public class SimpleBoxableObject implements PrettyBoxable {
    ...
