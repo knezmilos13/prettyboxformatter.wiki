@@ -147,7 +147,7 @@ String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
     new PrettyBoxConfiguration.Builder()
             .setCharsPerLine(60)
             .setWrapContent(false)
-            .setCloseOnTheRight(false)
+            .setBorderRight(false)
             .build());
   
 // Result:
@@ -164,7 +164,7 @@ Box not closed on left:
 String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
     new PrettyBoxConfiguration.Builder()
             .setWrapContent(true)
-            .setCloseOnTheLeft(false)
+            .setBorderLeft(false)
             .build());
   
 // Result:
@@ -180,8 +180,7 @@ Box not closed neither on left nor on the right:
 String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
     new PrettyBoxConfiguration.Builder()
             .setWrapContent(true)
-            .setCloseOnTheLeft(false)
-            .setCloseOnTheRight(false)
+            .setVerticalBorders(false)
             .build());
   
 // Result:
@@ -190,4 +189,32 @@ String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
 // Apple seller name: John Johnson
 // Has green apples: true
 // ─────────────────────────────────
+```
+
+Box not closed neither on top nor on the bottom:
+```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+    new PrettyBoxConfiguration.Builder()
+            .setWrapContent(true)
+            .setHorizontalBorders(false)
+            .build());
+  
+// Result:
+// │ Number of apples: 5             │
+// │ Apple seller name: John Johnson │
+// │ Has green apples: true          │
+```
+
+Box without any borders:
+```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+    new PrettyBoxConfiguration.Builder()
+            .setWrapContent(true)
+            .setBorders(false)
+            .build());
+  
+// Result:
+//  Number of apples: 5             
+//  Apple seller name: John Johnson 
+//  Has green apples: true          
 ```
