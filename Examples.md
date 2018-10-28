@@ -94,7 +94,7 @@ Wrap content:
 String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
     new PrettyBoxConfiguration.Builder()
             .setCharsPerLine(60)
-            .setWrapContent(true)
+            .setWrapContent(true) // default value
             .build());
   
 // Result:
@@ -163,7 +163,6 @@ Box not closed on left:
 ```
 String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
     new PrettyBoxConfiguration.Builder()
-            .setWrapContent(true)
             .setBorderLeft(false)
             .build());
   
@@ -179,7 +178,6 @@ Box not closed neither on left nor on the right:
 ```
 String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
     new PrettyBoxConfiguration.Builder()
-            .setWrapContent(true)
             .setVerticalBorders(false)
             .build());
   
@@ -195,7 +193,6 @@ Box not closed neither on top nor on the bottom:
 ```
 String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
     new PrettyBoxConfiguration.Builder()
-            .setWrapContent(true)
             .setHorizontalBorders(false)
             .build());
   
@@ -209,7 +206,6 @@ Box without any borders:
 ```
 String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
     new PrettyBoxConfiguration.Builder()
-            .setWrapContent(true)
             .setBorders(false)
             .build());
   
