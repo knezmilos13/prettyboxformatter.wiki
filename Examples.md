@@ -217,6 +217,16 @@ String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
 
 Box with header and footer:
 ```
+String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+    new PrettyBoxConfiguration.Builder()
+        .setHeaderMetadata(new ArrayList<BoxMetaData>() {{
+            add(BoxMetaData.SHORT_CLASS_NAME);
+        }})
+        .setFooterMetadata(new ArrayList<BoxMetaData>() {{
+            add(BoxMetaData.CURRENT_TIME);
+        }})
+        .build());
+
 // Result:
 // ┌─────────────────────────────────┐
 // │ SimpleBoxableObject             │
