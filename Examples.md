@@ -214,3 +214,17 @@ String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
 //  Apple seller name: John Johnson 
 //  Has green apples: true          
 ```
+
+Box with header and footer:
+```
+// Result:
+// ┌─────────────────────────────────┐
+// │ SimpleBoxableObject             │
+// ├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┤
+// │ Number of apples: 5             │
+// │ Apple seller name: John Johnson │
+// │ Has green apples: true          │
+// ├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┤
+// │ 2018-11-01T17:00Z               │
+// └─────────────────────────────────┘
+```
