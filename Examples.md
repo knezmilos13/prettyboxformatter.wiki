@@ -238,3 +238,18 @@ String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
 // │ 2018-11-01T17:00Z               │
 // └─────────────────────────────────┘
 ```
+
+
+Box with title:
+```
+String result = pbFormatter.format("Status of southern apple stall", SIMPLE_BOXABLE_OBJECT);
+
+// Result:
+// ┌─────────────────────────────────┐
+// │ Status of southern apple stall  │
+// ├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┤
+// │ Number of apples: 5             │
+// │ Apple seller name: John Johnson │
+// │ Has green apples: true          │
+// └─────────────────────────────────┘
+```
