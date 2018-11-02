@@ -12,7 +12,7 @@ lines.add("Third line");                   //  │ Third line  │
 String result = pbFormatter.format(lines);
 ```
 
-Note: examples below print an object implementing the `PrettyBoxable` interface as follows:
+Note: examples below generate a box from an object implementing the `PrettyBoxable` interface as follows:
 ```
 public class SimpleBoxableObject implements PrettyBoxable {
    ...
@@ -28,7 +28,7 @@ public class SimpleBoxableObject implements PrettyBoxable {
 }
 ```
 
-Printing a `PrettyBoxable` shown above with default settings:
+Generating a `PrettyBoxable` shown above with default settings:
 ```
 String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT);
   
@@ -240,7 +240,7 @@ String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
 ```
 
 
-Box with title:
+Convenience method for generating a box with title:
 ```
 String result = pbFormatter.format("Status of southern apple stall", SIMPLE_BOXABLE_OBJECT);
 
