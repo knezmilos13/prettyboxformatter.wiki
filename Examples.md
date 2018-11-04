@@ -239,7 +239,6 @@ String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
 // └─────────────────────────────────┘
 ```
 
-
 Convenience method for generating a box with title:
 ```
 String result = pbFormatter.format("Status of southern apple stall", SIMPLE_BOXABLE_OBJECT);
@@ -252,4 +251,22 @@ String result = pbFormatter.format("Status of southern apple stall", SIMPLE_BOXA
 // │ Apple seller name: John Johnson │
 // │ Has green apples: true          │
 // └─────────────────────────────────┘
+```
+
+
+Use different `LineType` (see [[Line types]]:
+```
+String result = pbFormatter.format(lines,
+    new PrettyBoxConfiguration.Builder()
+        .setBorderLineType(LineType.PLUS_MINUS)
+        .setInnerLineType(LineType.PLUS_MINUS)
+        .build());
+
+// Result:
+// +-------------+
+// | First line  |
+// | Second line |
+// +-------------+
+// | Third line  |
+// +-------------+
 ```
