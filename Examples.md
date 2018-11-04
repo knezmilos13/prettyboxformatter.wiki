@@ -254,7 +254,7 @@ String result = pbFormatter.format("Status of southern apple stall", SIMPLE_BOXA
 ```
 
 
-Use different `LineType` (see [[Line types]]:
+Use different `LineType` (see [[Line types]]):
 ```
 String result = pbFormatter.format(lines,
     new PrettyBoxConfiguration.Builder()
