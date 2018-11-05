@@ -31,3 +31,9 @@ There is a number of predefined `LineType` instances that you can use, shown in 
 | BLOCK_HALF | <img src="https://github.com/knezmilos13/prettyboxformatter/blob/master/doc/line_type_block_half.png"> |
 | FILLED_SQUARE | <img src="https://github.com/knezmilos13/prettyboxformatter/blob/master/doc/line_type_filled_square.png"><br>Note: font used is DejaVu Sans Mono |
 | BRAILLE | <img src="https://github.com/knezmilos13/prettyboxformatter/blob/master/doc/line_type_braille.png"><br>Note: none of the fonts available on my system aligned this style properly so `borderRight` was set to `false` for this screenshot |
+
+Additionaly, you can create your own `LineType` by implementing LineType interface yourself or using one of the existing classes. Example:  
+````
+LineType LINE = new BasicLineType('─', '│', '┌', '┐', '└', '┘', '├', '┤', '┬', '┴', '┼');
+LineType SHADED_BLOCK_LIGHT = new SingleCharLineType('░');
+````
