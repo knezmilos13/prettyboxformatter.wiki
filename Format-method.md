@@ -96,3 +96,5 @@ You can use existing "linesets" defined in `LineLevels` class as shown above. `L
 ***************************
 ---------------------------
 ````
+
+`LineWithLevel` referes to these lines starting with index 0. If you request a `LineType` for a level that's not defined, you will be provided with the highest available level (e.g. requesting a LEVEL_3 line when using asciiLineset that only has levels 0 and 1 will return the `LineType` for level 1).
