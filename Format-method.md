@@ -75,10 +75,24 @@ You can use existing "linesets" defined in `LineLevels` class as shown above. `L
 ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
 ````
 
-`LineLevels.getBlockLineset()`:
+`LineLevels.getSimpleLineLineset()`
+````
+───────────────────────────
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+````
+
+`LineLevels.getBlockLineset()`
 ````
 ███████████████████████████
 ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
 ░░░░░░░░░░░░░░░░░░░░░░░░░░░
+````
+
+`LineLevels.getAsciiLineset()`, which is monospace-safe (see [[font problems]]):
+````
+***************************
+---------------------------
 ````
