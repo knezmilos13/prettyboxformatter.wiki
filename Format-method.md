@@ -8,13 +8,57 @@ lines.add("Third line");
 String result = pbFormatter.format(lines);
 ````
 
-Another version takes an instance of PrettyBoxConfiguration which will then be combined with the instance-level configuration:
+Another version takes an instance of `PrettyBoxConfiguration` which will then be combined with the instance-level configuration:
 
 ````
-String result = pbFormatter.format(SIMPLE_BOXABLE_OBJECT,
+String result = pbFormatter.format(mySimpleBoxableObject,
     new PrettyBoxConfiguration.Builder()
         .setCharsPerLine(32)
         .setWrapContent(false)
         .build());
 ````
 
+You can also provide a separate `String` parameter, title, which will be added as a header to the box:
+````
+String result = pbFormatter.format("This is some important object", mySimpleBoxableObject);
+````
+
+When preparing a `List<CharSequence>` for passing to `format` method, you can add a `LineWithType` instance (it extends `CharSequence`) at the place where you want a horizontal line shown. Example:
+
+````
+List<CharSequence> lines = new ArrayList<>();
+lines.add("First line");
+lines.add(new LineWithType(LineType.SHADED_BLOCK_MEDIUM));
+lines.add("Second line");
+String result = pbFormatter.format(lines);
+
+// Result:
+// ┌─────────────┐
+// │ First line  │
+// ├▒▒▒▒▒▒▒▒▒▒▒▒▒┤
+// │ Second line │
+// └─────────────┘
+````
+The example above doesn't look too good because we added a `LineType.SHADED_BLOCK_MEDIUM` with a box that uses standard lines. To be more flexible, set `lineLevels` through `PrettyBoxConfiguration` and then use a `LineWithLevel` instance instead, referencing a "level" as defined in `lineLevels`. This approach is similar to using heading levels in HTML:
+
+````
+PrettyBoxFormatter pbFormatter = new PrettyBoxFormatter(
+    new PrettyBoxConfiguration.Builder()
+        .setLineLevels(LineLevels.getFullLineLineset())
+        .build());
+
+List<CharSequence> lines = new ArrayList<>();
+lines.add("First line");
+lines.add(new LineWithLevel.LEVEL_1);
+lines.add("Second line");
+String result = pbFormatter.format(lines);
+
+// Result:
+// ┌─────────────┐
+// │ First line  │
+// ├┄┄┄┄┄┄┄┄┄┄┄┄┄┤
+// │ Second line │
+// └─────────────┘
+````
+
+You can use existing "linesets" defined in `LineLevels` class as shown above.
