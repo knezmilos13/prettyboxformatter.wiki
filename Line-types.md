@@ -24,6 +24,7 @@ There is a number of predefined `LineType` instances that you can use, shown in 
 | LINE_DOUBLE | <img src="https://github.com/knezmilos13/prettyboxformatter/blob/master/doc/line_type_line_double.png"> |
 | PLUS_MINUS | <img src="https://github.com/knezmilos13/prettyboxformatter/blob/master/doc/line_type_plus_minus.png"> |
 | STAR | <img src="https://github.com/knezmilos13/prettyboxformatter/blob/master/doc/line_type_star.png"> |
+| DOT | <img src="https://github.com/knezmilos13/prettyboxformatter/blob/master/doc/line_type_dot.png"> |
 | SHADED_BLOCK_LIGHT | <img src="https://github.com/knezmilos13/prettyboxformatter/blob/master/doc/line_type_shaded_block_light.png"> |
 | SHADED_BLOCK_MEDIUM | <img src="https://github.com/knezmilos13/prettyboxformatter/blob/master/doc/line_type_shaded_block_medium.png"> |
 | SHADED_BLOCK_DARK | <img src="https://github.com/knezmilos13/prettyboxformatter/blob/master/doc/line_type_shaded_block_dark.png"> |
