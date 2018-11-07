@@ -2,13 +2,12 @@ The following examples are taken from the `FormatTest` class:
 
 Format lines manually:
 ```
-// Code                                    //  Result:
-List<String> lines = new ArrayList<>();    //  ┌─────────────┐
-lines.add("First line");                   //  │ First line  │
-lines.add("Second line");                  //  │ Second line │
-lines.add("");                             //  ├┄┄┄┄┄┄┄┄┄┄┄┄┄┤
-lines.add("Third line");                   //  │ Third line  │
-                                           //  └─────────────┘  
+// Code                                          //  Result:
+List<CharSequence> lines = new ArrayList<>();    //  ┌─────────────┐
+lines.add("First line");                         //  │ First line  │
+lines.add("Second line");                        //  │ Second line │
+lines.add("Third line");                         //  │ Third line  │
+                                                 //  └─────────────┘  
 String result = pbFormatter.format(lines);
 ```
 
@@ -17,8 +16,8 @@ Note: examples below generate a box from an object implementing the `PrettyBoxab
 public class SimpleBoxableObject implements PrettyBoxable {
    ...
    @Override
-   public List<String> toStringLines() {
-       List<String> lines = new ArrayList<>();
+   public List<CharSequence> toStringLines() {
+       List<CharSequence> lines = new ArrayList<>();
        lines.add("Number of apples: " + numberOfApples);
        lines.add("Apple seller name: " + appleSellerName);
        lines.add("Has green apples: " + hasGreenApples);
