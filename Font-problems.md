@@ -6,4 +6,5 @@ Example, from left to right - editor window in IntelliJ, Courier New; markdown p
 
 If you wish to make sure your box looks reasonably independently of the font used, turn off the right border. This makes any misalignment much less visible.
 
-The safest line types are PLUS_MINUS and STAR; these can be used with pretty much any font without any problem. On the other hand, FILLED_SQUARE and BRAILLE seem not to align with most fonts tested.
+The safest line types are PLUS_MINUS, STAR and DOT; these can be used with pretty much any font without any problem. 
+On the other hand, FILLED_SQUARE and BRAILLE seem not to align with most fonts tested.
