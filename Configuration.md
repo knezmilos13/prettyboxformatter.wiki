@@ -17,14 +17,15 @@ You can also use a **per-call** configuration by passing a `PrettyBoxConfigurati
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | borderLeft | true | Draw left border of the box. |
-| borderRight | true | Draw right border of the box.<br/>Note: many "monospaced" fonts are not fully monospaced so closed boxes might not look good (i.e. the lengths of the lines won't be the same). Setting this value to `false` removes the need for the right side of the box to be aligned, so it's a reasonable setting for viewing with problematic fonts. |
+| borderRight | true | Draw right border of the box.<br/>Note: many "monospaced" fonts are not fully monospaced so closed boxes might not look propely aligned. Setting this value to `false` removes the need for the right side of the box to be aligned, so it's a reasonable setting for viewing with problematic fonts. |
 | borderTop | true | Draw top border of the box. |
 | borderBottom | true | Draw bottom border of the box. |
-| borderLineType | LINE | `LineType` that will be used to draw box borders. |
-| innerLineType | DASH_TRIPLE| `LineType` that will be used to draw inner lines (i.e. separators). |
+| borderLineType | LINE | `LineType` that will be used to draw box borders. Alias for `lineLevels[0]`. |
 | charsPerLine | 80 | Number of characters to show per line. If `wrapContent` is set to `true`, this represents only the maximum possible width of the box. If `wrapContent` is set to `false`, this represents the fixed width of the box. <br/>Note: both the horizontal padding and margin are included in the `charsPerLine` value. |
 | footerMetadata | null | See `headerMetadata`. |
 | headerMetadata | null | Specifies data that will be added to a header. Useful when using per-instance configuration. Multiple metadata instances can be specified using the `BoxMetadata` enum:<br/><ul><li>SHORT_CLASS_NAME</li><li>FULL_CLASS_NAME</li><li>CURRENT_TIME</li><li>TIMESTAMP_SECONDS</li><li>TIMESTAMP_MILLIS</li><li>IDENTITY_HASHCODE</li></ul> |
+| innerLineType | DASH_TRIPLE | `LineType` that will be used to draw inner lines (i.e. separators). Alias for `lineLevels[1]`. |
+| lineLevels | null | List of `LineType` instances that define different "levels" of lines that will be used to draw boxes. `borderLineType` setting is an alias for `lineLevels[0]`, while `innerLineType` is an alias for `lineLevels[1]`. |
 | marginLeft | 0 | Number of spaces to the left of the box. Is part of the box width. |
 | marginRight | 0 | Number of spaces to the right of the box. Is part of the box width. |
 | marginTop | 0 | Number of newlines before the box is drawn. |
