@@ -23,7 +23,7 @@ You can also provide a separate `String` parameter, title, which will be added a
 String result = pbFormatter.format("This is some important object", mySimpleBoxableObject);
 ````
 
-# Inner lines & linesets
+## Inner lines & linesets
 
 When preparing a `List<CharSequence>` for passing to `format` method, you can add a `LineWithType` instance (it extends `CharSequence`) at the place where you want a horizontal line shown. Example:
 
