@@ -41,12 +41,12 @@ String result = pbFormatter.format(lines);
 // │ Second line │
 // └─────────────┘
 ````
-The example above doesn't look too good because we added a `LineType.SHADED_BLOCK_MEDIUM` with a box that uses standard lines. To be more flexible, set `lineLevels` through `PrettyBoxConfiguration` and then use a `LineWithLevel` instance instead, referencing a "level" as defined in `lineLevels`. This approach is similar to using heading levels in HTML:
+The example above doesn't look too good because we added a `LineType.SHADED_BLOCK_MEDIUM` with a box that uses standard lines. To be more flexible, set `lineset` through `PrettyBoxConfiguration` and then use a `LineWithLevel` instance instead, referencing a "level" as defined in `lineset`. This approach is similar to using heading levels in HTML:
 
 ````
 PrettyBoxFormatter pbFormatter = new PrettyBoxFormatter(
     new PrettyBoxConfiguration.Builder()
-        .setLineLevels(LineLevels.getFullLineLineset())
+        .setLineset(Lineset.getFullLineLineset())
         .build());
 
 List<CharSequence> lines = new ArrayList<>();
@@ -63,7 +63,7 @@ String result = pbFormatter.format(lines);
 // └─────────────┘
 ````
 
-You can use existing "linesets" defined in `LineLevels` class as shown above. `LineLevels.getFullLineLineset()` provides following line levels ("headings"):
+You can use existing "linesets" defined in `Lineset` class as shown above. `Lineset.getFullLineLineset()` provides following line levels ("headings"):
 
 ````
 ═══════════════════════════
@@ -77,7 +77,7 @@ You can use existing "linesets" defined in `LineLevels` class as shown above. `L
 ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
 ````
 
-`LineLevels.getSimpleLineLineset()`
+`Lineset.getSimpleLineLineset()`
 ````
 ───────────────────────────
 ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
@@ -85,7 +85,7 @@ You can use existing "linesets" defined in `LineLevels` class as shown above. `L
 ┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
 ````
 
-`LineLevels.getBlockLineset()`
+`Lineset.getBlockLineset()`
 ````
 ███████████████████████████
 ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
@@ -93,10 +93,11 @@ You can use existing "linesets" defined in `LineLevels` class as shown above. `L
 ░░░░░░░░░░░░░░░░░░░░░░░░░░░
 ````
 
-`LineLevels.getAsciiLineset()`, which is monospace-safe (see [[font problems]]):
+`Lineset.getAsciiLineset()`, which is monospace-safe (see [[font problems]]):
 ````
 ***************************
 ---------------------------
+...........................
 ````
 
 `LineWithLevel` referes to these lines starting with index 0. If you request a `LineType` for a level that's not defined, you will be provided with the highest available level (e.g. requesting a LEVEL_3 line when using asciiLineset that only has levels 0 and 1 will return the `LineType` for level 1).
