@@ -25,7 +25,7 @@ You can also use a **per-call** configuration by passing a `PrettyBoxConfigurati
 | footerMetadata | null | See `headerMetadata`. |
 | headerMetadata | null | Specifies data that will be added to a header. Useful when using per-instance configuration. Multiple metadata instances can be specified using the `BoxMetadata` enum:<br/><ul><li>SHORT_CLASS_NAME</li><li>FULL_CLASS_NAME</li><li>CURRENT_TIME</li><li>TIMESTAMP_SECONDS</li><li>TIMESTAMP_MILLIS</li><li>IDENTITY_HASHCODE</li></ul> |
 | innerLineType | DASH_TRIPLE | `LineType` that will be used to draw inner lines (i.e. separators). Alias for `lineLevels[1]`. See also `borderLineType` and `lineLevels`. |
-| lineLevels | null | List of `LineType` instances that define different "levels" of lines that will be used to draw boxes. `borderLineType` setting is an alias for `lineLevels[0]`, while `innerLineType` is an alias for `lineLevels[1]`. |
+| lineLevels | null | List of `LineType` instances that define different "levels" of lines that will be used to draw boxes. `borderLineType` setting is an alias for `lineLevels[0]`, while `innerLineType` is an alias for `lineLevels[1]`. See [inner lines & linesets](https://github.com/knezmilos13/prettyboxformatter/wiki/Format-method#inner-lines--linesets). |
 | marginLeft | 0 | Number of spaces to the left of the box. Is part of the box width. |
 | marginRight | 0 | Number of spaces to the right of the box. Is part of the box width. |
 | marginTop | 0 | Number of newlines before the box is drawn. |
